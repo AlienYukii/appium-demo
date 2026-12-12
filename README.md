@@ -1,0 +1,77 @@
+# appium-demo
+
+Android UI test automation with **Appium + pytest**, structured with the **Page Object Model (POM)**.
+
+The app under test is Sauce Labs' [My Demo App](https://github.com/saucelabs/my-demo-app-android), pinned to v2.3.0 so every device runs the same build. The APK is not included in this repository; see [Run](#run) for the download step.
+
+## Structure
+
+```
+appium-demo/
+├── apps/mda.apk            # app under test (download separately)
+├── pages/                  # Page layer: one file per screen
+│   ├── base_page.py        # shared waits, clicks and text input
+│   ├── login_page.py
+│   ├── menu_page.py
+│   ├── products_page.py
+│   └── page_manager.py     # single entry point to all pages
+├── services/               # Service layer: multi-step flows
+│   └── auth_service.py
+├── testcase/               # Test layer: the only place with assertions
+│   └── test_login.py
+├── conftest.py             # Appium driver and shared fixtures
+└── pytest.ini
+```
+
+| Layer | Responsible for | Does not contain |
+|---|---|---|
+| Page | Locators, single actions, `is_*` checks that return `True`/`False` | Assertions, multi-step flows |
+| Service | Combining page actions into a flow, such as logging in | Locators, assertions |
+| Test | Calling flows and asserting results | Locators, driver calls |
+
+If a screen changes, only its page file needs updating.
+
+## Test cases
+
+| Test | Checks |
+|---|---|
+| `test_open_login_page` | The menu opens the login screen |
+| `test_login_success` | A valid user lands on the product list and the menu shows Log Out |
+| `test_login_locked_user` | A locked-out user sees the error message |
+
+The accounts are the public demo accounts shown on the app's login screen.
+
+## Run
+
+Requirements: Python 3, Node.js, the Android SDK (`adb`), and a connected Android device or emulator.
+
+Download the APK into `apps/`:
+
+```bash
+mkdir apps
+curl -L -o apps/mda.apk https://github.com/saucelabs/my-demo-app-android/releases/download/2.3.0/mda-2.3.0-27.apk
+```
+
+```bash
+# Appium server (keep this terminal open)
+npm install -g appium
+appium driver install uiautomator2
+appium
+```
+
+```bash
+# In a second terminal
+python -m venv venv
+venv\Scripts\activate          # macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+
+pytest                         # all tests
+pytest -m smoke                # core flows only
+```
+
+Optional environment variables:
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `DEVICE_UDID` | none | Which device to use when several are connected (see `adb devices`) |
+| `APPIUM_URL` | `http://127.0.0.1:4723` | Appium server address |

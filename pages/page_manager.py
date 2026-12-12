@@ -1,0 +1,17 @@
+from pages.login_page import LoginPage
+from pages.menu_page import MenuPage
+from pages.products_page import ProductsPage
+
+
+class PageManager:
+    def __init__(self, driver):
+        self.driver = driver
+
+    def login_page(self) -> LoginPage:
+        return LoginPage(self.driver)
+
+    def menu_page(self) -> MenuPage:
+        return MenuPage(self.driver)
+
+    def products_page(self) -> ProductsPage:
+        return ProductsPage(self.driver)
