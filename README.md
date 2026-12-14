@@ -11,10 +11,12 @@ appium-demo/
 ├── apps/mda.apk            # app under test (download separately)
 ├── pages/                  # Page layer: one file per screen
 │   ├── base_page.py        # shared waits, clicks and text input
-│   ├── login_page.py
-│   ├── menu_page.py
-│   ├── products_page.py
-│   └── page_manager.py     # single entry point to all pages
+│   ├── page_manager.py     # single entry point to all pages
+│   ├── aos/                # Android screens
+│   │   ├── login_page.py
+│   │   ├── menu_page.py
+│   │   └── products_page.py
+│   └── ios/                # iOS screens (not implemented yet)
 ├── services/               # Service layer: multi-step flows
 │   └── auth_service.py
 ├── testcase/               # Test layer: the only place with assertions

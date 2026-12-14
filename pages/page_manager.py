@@ -1,6 +1,6 @@
-from pages.login_page import LoginPage
-from pages.menu_page import MenuPage
-from pages.products_page import ProductsPage
+from pages.aos.login_page import LoginPage
+from pages.aos.menu_page import MenuPage
+from pages.aos.products_page import ProductsPage
 
 
 class PageManager:
