@@ -4,6 +4,8 @@ from pathlib import Path
 import pytest
 from appium import webdriver
 from appium.options.android import UiAutomator2Options
+from pytest_html import extras
+from selenium.common.exceptions import WebDriverException
 
 from pages.page_manager import PageManager
 from services.auth_service import AuthService
@@ -34,3 +36,21 @@ def page_manager(driver):
 @pytest.fixture
 def auth_service(page_manager):
     return AuthService(page_manager)
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+
+    if report.when != "call" or not report.failed:
+        return
+
+    app_driver = item.funcargs.get("driver")
+    if app_driver is None:
+        return
+
+    try:
+        screenshot = app_driver.get_screenshot_as_base64()
+    except WebDriverException:
+        return
+    report.extras = [*getattr(report, "extras", []), extras.png(screenshot)]
