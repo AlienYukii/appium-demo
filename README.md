@@ -1,5 +1,7 @@
 # appium-demo
 
+English | [繁體中文](README.zh-TW.md)
+
 Android UI test automation with **Appium + pytest**, structured with the **Page Object Model (POM)**.
 
 The app under test is Sauce Labs' [My Demo App](https://github.com/saucelabs/my-demo-app-android), pinned to v2.3.0 so every device runs the same build. The APK is not included in this repository; see [Run](#run) for the download step.
@@ -43,9 +45,43 @@ If a screen changes, only its page file needs updating.
 
 The accounts are the public demo accounts shown on the app's login screen.
 
-## Run
+## Prerequisites
 
-Requirements: Python 3, Node.js, the Android SDK (`adb`), and a connected Android device or emulator.
+Install these once before running the tests.
+
+| Tool | Needed for | Notes |
+|---|---|---|
+| Python 3.10+ | Running pytest | Python packages are listed in `requirements.txt` and installed in a virtual environment (see [Run](#run)) |
+| Node.js (LTS) | Running the Appium server | Provides `npm`, which installs Appium |
+| Appium 2.x | Driving the device | `npm install -g appium` |
+| Appium `uiautomator2` driver | Automating Android | `appium driver install uiautomator2` |
+| Android SDK | Talking to the device | Easiest via [Android Studio](https://developer.android.com/studio). Needs **Platform-Tools** (`adb`) and **Build-Tools** |
+| Android device or emulator | Running the app | USB debugging or wireless debugging turned on |
+
+Python packages (`requirements.txt`):
+
+| Package | Purpose |
+|---|---|
+| `Appium-Python-Client` | Appium driver for Python |
+| `selenium` | WebDriver support used by the Appium client |
+| `pytest` | Test runner |
+| `pytest-html` | HTML report with failure screenshots |
+
+Environment setup:
+
+- Set `ANDROID_HOME` to the SDK folder (on Windows: `%LOCALAPPDATA%\Android\Sdk`).
+- Add `platform-tools` inside that folder to `PATH`, so `adb` works from any terminal.
+
+Check the setup:
+
+```bash
+python --version
+node --version
+appium --version
+adb devices        # the device should be listed as "device"
+```
+
+## Run
 
 Download the APK into `apps/`:
 
