@@ -11,7 +11,7 @@ class CartPage(BasePage):
     total_price = (By.ID, "com.saucelabs.mydemoapp.android:id/totalPriceTV")
 
     def is_cart_page(self) -> bool:
-        return self.is_element_visible(self.no_cart_item) or self.is_element_visible(self.total_price)
+        return self.is_element_visible(self.total_price) or self.is_element_visible(self.no_cart_item)
 
     def is_cart_empty(self) -> bool:
         return self.is_element_visible(self.no_cart_item)
