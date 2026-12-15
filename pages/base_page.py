@@ -17,6 +17,11 @@ class BasePage:
             EC.element_to_be_clickable(locator)
         ).click()
 
+    def click_element_by_index(self, locator, index: int, wait_time: int = 10):
+        self._wait_visible(locator, wait_time)
+        elements = self.driver.find_elements(*locator)
+        elements[index].click()
+
     def send_keys_to_element(self, locator, keys: str, wait_time: int = 10):
         element = self._wait_visible(locator, wait_time)
         element.clear()
