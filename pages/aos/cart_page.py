@@ -1,0 +1,26 @@
+from appium.webdriver.common.appiumby import AppiumBy as By
+
+from pages.base_page import BasePage
+
+
+class CartPage(BasePage):
+    no_cart_item = (By.ID, "com.saucelabs.mydemoapp.android:id/noItemTitleTV")
+    cart_item_name = (By.ID, "com.saucelabs.mydemoapp.android:id/titleTV")
+    cart_item_price = (By.ID, "com.saucelabs.mydemoapp.android:id/priceTV")
+    cart_item_quantity = (By.ID, "com.saucelabs.mydemoapp.android:id/noTV")
+    total_price = (By.ID, "com.saucelabs.mydemoapp.android:id/totalPriceTV")
+
+    def is_cart_page(self) -> bool:
+        return self.is_element_visible(self.no_cart_item) or self.is_element_visible(self.total_price)
+
+    def is_cart_empty(self) -> bool:
+        return self.is_element_visible(self.no_cart_item)
+
+    def get_cart_item_name(self) -> str:
+        return self.get_text(self.cart_item_name)
+
+    def get_cart_item_price(self) -> str:
+        return self.get_text(self.cart_item_price)
+
+    def get_cart_item_quantity(self) -> int:
+        return int(self.get_text(self.cart_item_quantity))

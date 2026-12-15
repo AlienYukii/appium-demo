@@ -13,3 +13,18 @@ def test_add_to_cart_updates_count(page_manager):
     detail_page.increase_quantity_to(quantity)
     detail_page.click_add_to_cart_btn()
     assert page_manager.header_page().get_cart_icon_amount() == quantity, "購物車數量有誤"
+
+def test_cart_shows_added_product(page_manager):
+    product_name = "Sauce Labs Backpack"
+    quantity = 2
+
+    page_manager.products_page().click_product()
+    detail_page = page_manager.product_detail_page()
+    detail_page.increase_quantity_to(quantity)
+    detail_page.click_add_to_cart_btn()
+    page_manager.header_page().click_cart_icon()
+
+    cart_page = page_manager.cart_page()
+    assert cart_page.is_cart_page(), "未進入購物車頁"
+    assert cart_page.get_cart_item_name() == product_name, "購物車品項不正確"
+    assert cart_page.get_cart_item_quantity() == quantity, "購物車數量不正確"
