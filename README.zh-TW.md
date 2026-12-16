@@ -15,15 +15,26 @@ appium-demo/
 │   ├── base_page.py        # 共用的等待、點擊與輸入
 │   ├── page_manager.py     # 取得所有 Page 的單一入口
 │   ├── aos/                # Android 畫面
-│   │   ├── login_page.py
-│   │   ├── menu_page.py
-│   │   └── products_page.py
+│   │   ├── header_page.py             # 上方列：購物車圖示與數量
+│   │   ├── login_page.py              # 登入表單與錯誤訊息
+│   │   ├── menu_page.py               # 側邊選單
+│   │   ├── products_page.py           # 商品列表
+│   │   ├── product_detail_page.py     # 選數量、加入購物車
+│   │   ├── cart_page.py               # 購物車內容與結帳
+│   │   ├── shipping_address_page.py   # 結帳：收件地址
+│   │   ├── payment_page.py            # 結帳：信用卡資料
+│   │   ├── review_order_page.py       # 結帳：確認品項與總金額
+│   │   └── checkout_complete_page.py  # 結帳：完成
 │   └── ios/                # iOS 畫面（尚未實作）
 ├── services/               # Service 層：多步驟流程
-│   └── auth_service.py
+│   ├── auth_service.py     # 登入
+│   ├── cart_service.py     # 選商品、選數量、加入購物車
+│   └── checkout_service.py # 填寫地址與付款資料
 ├── testcase/               # 測試層：唯一寫 assert 的地方
-│   └── test_login.py
-├── conftest.py             # Appium driver 與共用 fixture
+│   ├── test_login.py
+│   ├── test_cart.py
+│   └── test_checkout.py
+├── conftest.py             # Appium driver、共用 fixture、失敗自動截圖
 └── pytest.ini
 ```
 
@@ -37,11 +48,17 @@ appium-demo/
 
 ## 測試案例
 
-| 測試 | 檢查項目 |
-|---|---|
-| `test_open_login_page` | 從選單可以進入登入頁 |
-| `test_login_success` | 有效帳號登入後回到商品列表，選單顯示 Log Out |
-| `test_login_locked_user` | 被鎖定的帳號會看到錯誤訊息 |
+| 測試 | 檢查項目 | Smoke |
+|---|---|---|
+| `test_open_login_page` | 從選單可以進入登入頁 | ✓ |
+| `test_login_success` | 有效帳號登入後回到商品列表，選單顯示 Log Out | ✓ |
+| `test_login_locked_user` | 被鎖定的帳號會看到錯誤訊息 | |
+| `test_open_product_detail` | 點商品可以進入商品頁 | |
+| `test_add_to_cart_updates_count` | 購物車圖示顯示的數字等於加入的數量 | |
+| `test_cart_shows_added_product` | 購物車裡的品項與數量正確 | |
+| `test_place_order` | 完整下單流程：登入、加入購物車、填地址與付款資料、確認品項與總金額（含運費）、送出訂單 | ✓ |
+
+每支測試都會開啟新的 Appium 連線並清除 App 資料，測試之間不共用登入狀態和購物車。
 
 帳號是 App 登入頁上公開顯示的示範帳號。
 
@@ -106,6 +123,8 @@ pip install -r requirements.txt
 pytest                         # 全部測試
 pytest -m smoke                # 只跑核心流程
 ```
+
+每次執行都會產生 HTML 報告 `reports/report.html`。測試失敗時，會把當下的裝置畫面截圖放進報告。
 
 選用的環境變數：
 
