@@ -9,6 +9,7 @@ class CartPage(BasePage):
     cart_item_price = (By.ID, "com.saucelabs.mydemoapp.android:id/priceTV")
     cart_item_quantity = (By.ID, "com.saucelabs.mydemoapp.android:id/noTV")
     total_price = (By.ID, "com.saucelabs.mydemoapp.android:id/totalPriceTV")
+    checkout_btn = (By.ID, "com.saucelabs.mydemoapp.android:id/cartBt")
 
     def is_cart_page(self) -> bool:
         return self.is_element_visible(self.total_price) or self.is_element_visible(self.no_cart_item)
@@ -24,3 +25,6 @@ class CartPage(BasePage):
 
     def get_cart_item_quantity(self) -> int:
         return int(self.get_text(self.cart_item_quantity))
+
+    def click_checkout_btn(self):
+        self.click_element(self.checkout_btn)

@@ -10,6 +10,7 @@ from selenium.common.exceptions import WebDriverException
 from pages.page_manager import PageManager
 from services.auth_service import AuthService
 from services.cart_service import CartService
+from services.checkout_service import CheckoutService
 
 APP_PATH = Path(__file__).parent / "apps" / "mda.apk"
 APPIUM_URL = os.environ.get("APPIUM_URL", "http://127.0.0.1:4723")
@@ -42,6 +43,10 @@ def auth_service(page_manager):
 @pytest.fixture
 def cart_service(page_manager):
     return CartService(page_manager)
+
+@pytest.fixture
+def checkout_service(page_manager):
+    return CheckoutService(page_manager)
 
 
 @pytest.hookimpl(hookwrapper=True)
