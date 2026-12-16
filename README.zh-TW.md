@@ -62,6 +62,10 @@ appium-demo/
 
 帳號是 App 登入頁上公開顯示的示範帳號。
 
+## 發現的 App 問題
+
+點擊商品列表的第 2 個，或第 7 到 14 個商品，App 會閃退。重現步驟、觸發條件與原因見 [bug 單](docs/bug-product-list-crash.md)。
+
 ## 事前準備
 
 執行測試前，請先安裝以下工具（只需做一次）。
@@ -125,6 +129,8 @@ pytest -m smoke                # 只跑核心流程
 ```
 
 每次執行都會產生 HTML 報告 `reports/report.html`。測試失敗時，會把當下的裝置畫面截圖放進報告。
+
+![HTML 報告：7 支測試通過](docs/images/test-report.png)
 
 選用的環境變數：
 

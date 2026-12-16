@@ -62,6 +62,10 @@ Each test starts its own Appium session with cleared app data, so no login or ca
 
 The accounts are the public demo accounts shown on the app's login screen.
 
+## Bug found in the app
+
+Opening the 2nd product, or the 7th to 14th, crashes the app. See the [bug report](docs/bug-product-list-crash.md) (in Traditional Chinese) for reproduction steps, trigger conditions and root cause.
+
 ## Prerequisites
 
 Install these once before running the tests.
@@ -125,6 +129,8 @@ pytest -m smoke                # core flows only
 ```
 
 Each run writes an HTML report to `reports/report.html`. When a test fails, a screenshot of the device at that moment is embedded in the report.
+
+![HTML report: 7 tests passed](docs/images/test-report.png)
 
 Optional environment variables:
 
