@@ -7,7 +7,7 @@ class PaymentPage(BasePage):
     input_full_name = (By.ID, "com.saucelabs.mydemoapp.android:id/nameET")
     input_card_number = (By.ID, "com.saucelabs.mydemoapp.android:id/cardNumberET")
     input_expiration_date = (By.ID, "com.saucelabs.mydemoapp.android:id/expirationDateET")
-    input_security_code = (By.ID, "com.saucelabs.mydemoapp.android:id/securityCodeET")
+    input_cvv = (By.ID, "com.saucelabs.mydemoapp.android:id/securityCodeET")
     review_order_btn = (By.ID, "com.saucelabs.mydemoapp.android:id/paymentBtn")
 
     def is_payment_page(self) -> bool:
@@ -22,8 +22,8 @@ class PaymentPage(BasePage):
     def enter_expiration_date(self, expiration_date: str):
         self.send_keys_to_element(self.input_expiration_date, expiration_date)
 
-    def enter_security_code(self, security_code: str):
-        self.send_keys_to_element(self.input_security_code, security_code)
+    def enter_cvv(self, cvv: str):
+        self.send_keys_to_element(self.input_cvv, cvv)
 
     def click_review_order_btn(self):
         self.click_element(self.review_order_btn)
