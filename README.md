@@ -131,7 +131,7 @@ pytest -m smoke                # core flows only
 
 Each run writes an HTML report to `reports/report.html`. When a test fails, a screenshot of the device at that moment is embedded in the report.
 
-![HTML report: 7 tests passed](docs/images/test-report.png)
+![HTML report: 8 tests passed](docs/images/test-report.png)
 
 Optional environment variables:
 
