@@ -9,7 +9,7 @@ class ProductsPage(BasePage):
     product_image = (By.ID, "com.saucelabs.mydemoapp.android:id/productIV")
 
     def is_products_page(self) -> bool:
-        return self.is_element_visible(self.list_products)
+        return self.is_element_visible(self.sort_icon)
 
     def click_sort_icon(self):
         self.click_element(self.sort_icon)
