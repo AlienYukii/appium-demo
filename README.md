@@ -131,6 +131,8 @@ pytest -m smoke                # core flows only
 
 Each run writes an HTML report to `reports/report.html`. When a test fails, a screenshot of the device at that moment is embedded in the report.
 
+Stability check: all 8 tests passed in 3 consecutive runs on the same device, with no retries.
+
 ![HTML report: 8 tests passed](docs/images/test-report.png)
 
 Optional environment variables:

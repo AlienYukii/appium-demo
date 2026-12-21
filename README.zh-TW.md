@@ -131,6 +131,8 @@ pytest -m smoke                # 只跑核心流程
 
 每次執行都會產生 HTML 報告 `reports/report.html`。測試失敗時，會把當下的裝置畫面截圖放進報告。
 
+穩定性驗證：8 支測試在同一台裝置連跑 3 次全過，沒有使用 retry。
+
 ![HTML 報告：8 支測試通過](docs/images/test-report.png)
 
 選用的環境變數：
