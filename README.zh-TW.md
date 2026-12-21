@@ -56,6 +56,7 @@ appium-demo/
 | `test_open_product_detail` | 點商品可以進入商品頁 | |
 | `test_add_to_cart_updates_count` | 購物車圖示顯示的數字等於加入的數量 | |
 | `test_cart_shows_added_product` | 購物車裡的品項與數量正確 | |
+| `test_cart_remove_product` | 移除商品後購物車變成空的 | |
 | `test_place_order` | 完整下單流程：登入、加入購物車、填地址與付款資料、確認品項與總金額（含運費）、送出訂單 | ✓ |
 
 每支測試都會開啟新的 Appium 連線並清除 App 資料，測試之間不共用登入狀態和購物車。

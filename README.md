@@ -56,6 +56,7 @@ If a screen changes, only its page file needs updating.
 | `test_open_product_detail` | Tapping a product opens its detail screen | |
 | `test_add_to_cart_updates_count` | The cart badge shows the quantity that was added | |
 | `test_cart_shows_added_product` | The cart lists the right product and quantity | |
+| `test_cart_remove_product` | Removing the product empties the cart | |
 | `test_place_order` | End to end: log in, add to cart, enter address and payment, check the product and total (including shipping), place the order | ✓ |
 
 Each test starts its own Appium session with cleared app data, so no login or cart is shared between tests.
